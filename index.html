@@ -96,11 +96,6 @@
     <h2>Dein Belag</h2>
     <p class="sub">kreuz an, was auf deine Pizza soll</p>
 
-    <div class="field" style="margin-bottom:18px">
-      <span class="lbl">Dein Name</span>
-      <input type="text" id="name" placeholder="Wer bist du?" autocomplete="given-name">
-    </div>
-
     <span class="lbl">Belag</span>
     <div class="grid" id="toppings"></div>
     <div class="other">
@@ -150,15 +145,13 @@
   const ENDPOINT = "https://formsubmit.co/ajax/vivian_madeleine@hotmail.de";
 
   function collect(){
-    const name = $("name").value.trim();
     const t = picked("t"); const other = $("other").value.trim(); if(other) t.push(other);
     const k = picked("k");
-    if(!name){ $("err").textContent="Bitte trag noch deinen Namen ein."; $("name").focus(); return null; }
     if(!t.length && !k.length){ $("err").textContent="Kreuz mindestens eine Sache an 🍕"; return null; }
     $("err").textContent="";
-    return { name, belag: t.length ? t.join(", ") : "nur Käse", kaese: k.length ? k.join(" + ") : "kein Käse" };
+    return { belag: t.length ? t.join(", ") : "nur Käse", kaese: k.length ? k.join(" + ") : "kein Käse" };
   }
-  const text = d => `🍕 Pizza Party – Christmas Edition 🎄\n\nName: ${d.name}\nBelag: ${d.belag}\nKäse: ${d.kaese}`;
+  const text = d => `🍕 Pizza Party – Christmas Edition 🎄\n\nBelag: ${d.belag}\nKäse: ${d.kaese}`;
 
   $("form").addEventListener("submit", async e=>{
     e.preventDefault();
@@ -171,14 +164,14 @@
         method:"POST",
         headers:{ "Content-Type":"application/json", "Accept":"application/json" },
         body: JSON.stringify({
-          Name: d.name, Belag: d.belag, "Käse": d.kaese,
-          _subject: "🍕 Pizza-Bestellung von " + d.name,
+          Belag: d.belag, "Käse": d.kaese,
+          _subject: "🍕 Neue Pizza-Bestellung",
           _template: "table", _captcha: "false"
         })
       });
       const j = await res.json().catch(()=>({}));
       if(!res.ok || String(j.success) !== "true") throw new Error(j.message || "Fehler");
-      $("thx-title").textContent = "Danke, " + d.name + "!";
+      $("thx-title").textContent = "Danke!";
       $("summary").textContent = text(d);
       $("form").classList.add("hidden"); $("thanks").classList.remove("hidden");
       $("thanks").scrollIntoView({behavior:"smooth", block:"center"});
