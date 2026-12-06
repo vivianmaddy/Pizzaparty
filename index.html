@@ -21,7 +21,7 @@
       repeating-linear-gradient(0deg, rgba(120,100,70,.045) 0 1px, transparent 1px 3px),
       repeating-linear-gradient(90deg, rgba(120,100,70,.04) 0 1px, transparent 1px 4px);
   }
-  .wrap{position:relative;max-width:500px;margin:0 auto;padding:34px 22px 56px;overflow:hidden}
+  .wrap{position:relative;max-width:500px;margin:0 auto;padding:34px 16px 56px;overflow:hidden}
   .deco{position:absolute;right:-40px;top:40px;width:260px;opacity:.13;pointer-events:none}
 
   .hand{font-family:Caveat,cursive;font-weight:700;font-size:28px;letter-spacing:.02em;margin:0 0 2px;transform:rotate(-2deg);display:inline-block}
@@ -32,16 +32,17 @@
   .badge{display:inline-block;margin-top:20px;background:var(--green);color:var(--paper);font-weight:700;font-size:19px;padding:8px 16px;border-radius:12px}
   .pizza-hero{display:block;width:170px;margin:-10px 0 0 auto;transform:rotate(8deg)}
 
-  .card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:24px 20px;margin-top:26px;box-shadow:0 14px 30px -24px rgba(47,43,40,.5)}
+  .card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:22px 16px;margin-top:26px;box-shadow:0 14px 30px -24px rgba(47,43,40,.5)}
   .card h2{font-family:"Bagel Fat One",system-ui;font-weight:400;font-size:28px;margin:0;color:var(--red);line-height:1}
   .card .sub{font-family:Caveat,cursive;font-size:22px;color:var(--muted);margin:2px 0 16px}
 
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .opt{position:relative}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opt{position:relative;min-width:0}
   .opt input{position:absolute;opacity:0;pointer-events:none}
-  .opt label{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:.15s;user-select:none}
-  .opt label .e{font-size:22px;line-height:1}
-  .opt label .tick{margin-left:auto;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;transition:.15s}
+  .opt label{display:flex;align-items:center;gap:8px;padding:10px 10px;font-size:15px;line-height:1.2;min-width:0;height:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:.15s;user-select:none}
+  .opt label .e{font-size:18px;line-height:1;flex-shrink:0}
+  .opt label .t{flex:1;min-width:0;overflow-wrap:anywhere}
+  .opt label .tick{flex-shrink:0;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;transition:.15s}
   .opt input:checked + label{border-color:var(--green);background:#eef1e8}
   .opt input:checked + label .tick{background:var(--green);border-color:var(--green);color:#fff}
   .opt input:focus-visible + label{outline:2px solid var(--green);outline-offset:2px}
@@ -129,14 +130,14 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const TOPPINGS = [["Salami","🍕"],["Tomaten","🍅"],["Jalapeños","🌶️"],["Mais","🌽"],["Zucchini","🥒"],["Paprika","🫑"]];
+  const TOPPINGS = [["Salami","🍕"],["Tomaten","🍅"],["Jalapeños","🌶️"],["Mais","🌽"],["Zucchini","🥒"],["Paprika","🫑"],["Zwiebeln","🧅"]];
   const CHEESE = [["Emmentaler gerieben","🧀"],["Mozzarella Scheiben","⚪"]];
 
   function build(box, list, group){
     list.forEach(([n,e],i)=>{
       const id = group+i;
       const d = document.createElement("div"); d.className="opt";
-      d.innerHTML = `<input type="checkbox" id="${id}" value="${n}" name="${group}"><label for="${id}"><span class="e">${e}</span><span>${n}</span><span class="tick">✓</span></label>`;
+      d.innerHTML = `<input type="checkbox" id="${id}" value="${n}" name="${group}"><label for="${id}"><span class="e">${e}</span><span class="t">${n}</span><span class="tick">✓</span></label>`;
       box.append(d);
     });
   }
