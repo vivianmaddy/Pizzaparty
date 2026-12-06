@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Pizza Party 🍕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --linen:#f3eee3; --paper:#fbf8f1; --ink:#2f2b28; --red:#b8322a; --red-2:#d2463a;
+    --green:#4f6146; --green-2:#3c4c36; --cheese:#f2c45a; --muted:#8b8378; --line:#e2d9c8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+    background-color:var(--linen);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(120,100,70,.045) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,100,70,.04) 0 1px, transparent 1px 4px);
+  }
+  .wrap{position:relative;max-width:500px;margin:0 auto;padding:34px 22px 56px;overflow:hidden}
+  .deco{position:absolute;right:-40px;top:40px;width:260px;opacity:.13;pointer-events:none}
+
+  .hand{font-family:Caveat,cursive;font-weight:700;font-size:28px;letter-spacing:.02em;margin:0 0 2px;transform:rotate(-2deg);display:inline-block}
+  h1{font-family:"Bagel Fat One",system-ui;font-weight:400;margin:0;line-height:.86;letter-spacing:-.01em}
+  h1 .a{display:block;font-size:clamp(64px,19vw,96px);color:var(--ink)}
+  h1 .b{display:block;font-size:clamp(64px,19vw,96px);color:var(--green)}
+  h1 .c{display:block;font-size:clamp(36px,11vw,54px);color:var(--red);margin-top:6px}
+  .badge{display:inline-block;margin-top:20px;background:var(--green);color:var(--paper);font-weight:700;font-size:19px;padding:8px 16px;border-radius:12px}
+  .pizza-hero{display:block;width:170px;margin:-10px 0 0 auto;transform:rotate(8deg)}
+
+  .card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:24px 20px;margin-top:26px;box-shadow:0 14px 30px -24px rgba(47,43,40,.5)}
+  .card h2{font-family:"Bagel Fat One",system-ui;font-weight:400;font-size:28px;margin:0;color:var(--red);line-height:1}
+  .card .sub{font-family:Caveat,cursive;font-size:22px;color:var(--muted);margin:2px 0 16px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt label{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:.15s;user-select:none}
+  .opt label .e{font-size:22px;line-height:1}
+  .opt label .tick{margin-left:auto;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;transition:.15s}
+  .opt input:checked + label{border-color:var(--green);background:#eef1e8}
+  .opt input:checked + label .tick{background:var(--green);border-color:var(--green);color:#fff}
+  .opt input:focus-visible + label{outline:2px solid var(--green);outline-offset:2px}
+  .other{margin-top:12px}
+  input[type=text]{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none}
+  input[type=text]:focus{border-color:var(--green)}
+  .lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+
+  .send{display:block;width:100%;margin-top:24px;border:0;border-radius:16px;padding:17px 20px;background:var(--red);color:#fff;font-family:"Bagel Fat One",system-ui;font-size:22px;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 0 #8c231d;transition:transform .1s, box-shadow .1s;text-align:center;text-decoration:none}
+  .send:active{transform:translateY(4px);box-shadow:0 2px 0 #8c231d}
+  .copy{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+  .err{color:var(--red);font-size:14px;text-align:center;min-height:20px;margin-top:10px}
+  .summary{white-space:pre-line;background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:14px;font-size:15px;margin-top:16px}
+  .hidden{display:none!important}
+  footer{text-align:center;font-family:Caveat,cursive;font-size:22px;color:var(--muted);margin-top:30px}
+
+  .snow{position:fixed;top:-12px;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.08);pointer-events:none;animation:fall linear infinite;opacity:.9}
+  @keyframes fall{to{transform:translateY(110vh) translateX(20px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- faint christmas tree line art -->
+  <svg class="deco" viewBox="0 0 200 260" fill="none" stroke="#4f6146" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M100 10 L60 70 H80 L40 130 H65 L20 200 H180 L135 130 H160 L120 70 H140 Z"/>
+    <path d="M90 200 V245 H110 V200"/>
+    <path d="M100 0 l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+    <circle cx="80" cy="110" r="4"/><circle cx="122" cy="150" r="4"/><circle cx="70" cy="175" r="4"/><circle cx="135" cy="185" r="4"/>
+  </svg>
+
+  <p class="hand">you're invited to our</p>
+  <h1><span class="a">PIZZA</span><span class="b">PARTY</span><span class="c">Christmas Edition</span></h1>
+  <span class="badge">Dienstag, 8. Dezember 🎄</span>
+
+  <!-- pizza with santa hat -->
+  <svg class="pizza-hero" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="112" r="78" fill="#e3a75a"/>
+    <circle cx="100" cy="112" r="66" fill="#c9402f"/>
+    <path d="M44 118c10-20 30-8 40-22s26-8 34 2 26 0 34 16-10 34-26 34-30 10-46 2-46-12-36-32z" fill="#f2c45a"/>
+    <circle cx="72" cy="98" r="10" fill="#a72b22"/><circle cx="125" cy="92" r="10" fill="#a72b22"/><circle cx="110" cy="140" r="10" fill="#a72b22"/><circle cx="70" cy="140" r="9" fill="#a72b22"/>
+    <path d="M95 112l8-6 4 9z M140 125l8-4 1 9z M88 80l7-5 3 8z" fill="#4f6146"/>
+    <circle cx="150" cy="105" r="4" fill="#f6e26b"/><circle cx="58" cy="120" r="4" fill="#f6e26b"/><circle cx="100" cy="160" r="4" fill="#f6e26b"/>
+    <!-- santa hat -->
+    <path d="M58 48 C70 10 120 2 150 30 C160 40 168 52 172 62 L132 58 C120 52 96 48 58 48Z" fill="#c9402f"/>
+    <path d="M52 44 C80 40 120 46 140 60 L136 70 C112 58 82 54 50 56Z" fill="#fbf8f1"/>
+    <circle cx="174" cy="64" r="11" fill="#fbf8f1"/>
+  </svg>
+
+  <form class="card" id="form" novalidate>
+    <h2>Dein Belag</h2>
+    <p class="sub">kreuz an, was auf deine Pizza soll</p>
+
+    <div class="field" style="margin-bottom:18px">
+      <span class="lbl">Dein Name</span>
+      <input type="text" id="name" placeholder="Wer bist du?" autocomplete="given-name">
+    </div>
+
+    <span class="lbl">Belag</span>
+    <div class="grid" id="toppings"></div>
+    <div class="other">
+      <input type="text" id="other" placeholder="Was anderes? z. B. Schinken, Pilze …">
+    </div>
+
+    <span class="lbl" style="margin-top:22px">Käse</span>
+    <div class="grid" id="cheese"></div>
+
+    <input type="text" id="honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button type="submit" class="send" id="send">Absenden 🍕</button>
+    <div class="err" id="err"></div>
+    <div class="hidden" id="fallback" style="text-align:center">
+      <a class="copy" id="wa" href="#">Stattdessen per WhatsApp schicken</a>
+    </div>
+  </form>
+
+  <div class="card hidden" id="thanks" style="text-align:center">
+    <h2 id="thx-title">Danke!</h2>
+    <p class="sub" style="margin-bottom:10px">deine Pizza-Wünsche sind angekommen</p>
+    <div class="summary" id="summary" style="text-align:left"></div>
+    <button type="button" class="copy" id="again">Nochmal ändern</button>
+  </div>
+
+  <footer>wir freuen uns auf dich ♥</footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TOPPINGS = [["Salami","🍕"],["Tomaten","🍅"],["Jalapeños","🌶️"],["Mais","🌽"],["Zucchini","🥒"],["Paprika","🫑"]];
+  const CHEESE = [["Emmentaler gerieben","🧀"],["Mozzarella Scheiben","⚪"]];
+
+  function build(box, list, group){
+    list.forEach(([n,e],i)=>{
+      const id = group+i;
+      const d = document.createElement("div"); d.className="opt";
+      d.innerHTML = `<input type="checkbox" id="${id}" value="${n}" name="${group}"><label for="${id}"><span class="e">${e}</span><span>${n}</span><span class="tick">✓</span></label>`;
+      box.append(d);
+    });
+  }
+  build($("toppings"), TOPPINGS, "t");
+  build($("cheese"), CHEESE, "k");
+
+  const picked = g => [...document.querySelectorAll(`input[name=${g}]:checked`)].map(i=>i.value);
+
+  const ENDPOINT = "https://formsubmit.co/ajax/vivian_madeleine@hotmail.de";
+
+  function collect(){
+    const name = $("name").value.trim();
+    const t = picked("t"); const other = $("other").value.trim(); if(other) t.push(other);
+    const k = picked("k");
+    if(!name){ $("err").textContent="Bitte trag noch deinen Namen ein."; $("name").focus(); return null; }
+    if(!t.length && !k.length){ $("err").textContent="Kreuz mindestens eine Sache an 🍕"; return null; }
+    $("err").textContent="";
+    return { name, belag: t.length ? t.join(", ") : "nur Käse", kaese: k.length ? k.join(" + ") : "kein Käse" };
+  }
+  const text = d => `🍕 Pizza Party – Christmas Edition 🎄\n\nName: ${d.name}\nBelag: ${d.belag}\nKäse: ${d.kaese}`;
+
+  $("form").addEventListener("submit", async e=>{
+    e.preventDefault();
+    if($("honey").value) return;
+    const d = collect(); if(!d) return;
+    const btn = $("send"); btn.disabled = true; btn.textContent = "Wird gesendet …";
+    $("fallback").classList.add("hidden");
+    try{
+      const res = await fetch(ENDPOINT, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body: JSON.stringify({
+          Name: d.name, Belag: d.belag, "Käse": d.kaese,
+          _subject: "🍕 Pizza-Bestellung von " + d.name,
+          _template: "table", _captcha: "false"
+        })
+      });
+      const j = await res.json().catch(()=>({}));
+      if(!res.ok || String(j.success) !== "true") throw new Error(j.message || "Fehler");
+      $("thx-title").textContent = "Danke, " + d.name + "!";
+      $("summary").textContent = text(d);
+      $("form").classList.add("hidden"); $("thanks").classList.remove("hidden");
+      $("thanks").scrollIntoView({behavior:"smooth", block:"center"});
+    }catch(err){
+      $("err").textContent = "Senden hat gerade nicht geklappt. Versuch es nochmal oder schick es per WhatsApp.";
+      $("wa").href = "https://wa.me/?text=" + encodeURIComponent(text(d));
+      $("fallback").classList.remove("hidden");
+    }finally{
+      btn.disabled = false; btn.textContent = "Absenden 🍕";
+    }
+  });
+
+  $("again").onclick = ()=>{ $("thanks").classList.add("hidden"); $("form").classList.remove("hidden"); };
+
+  // gentle snow
+  for(let i=0;i<22;i++){
+    const s=document.createElement("div"); s.className="snow"; s.textContent="❄";
+    s.style.left=Math.random()*100+"vw"; s.style.fontSize=(8+Math.random()*10)+"px";
+    s.style.animationDuration=(8+Math.random()*10)+"s"; s.style.animationDelay=(-Math.random()*15)+"s";
+    document.body.append(s);
+  }
+})();
+</script>
+</body>
+</html>
